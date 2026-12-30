@@ -17,19 +17,20 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <p class="muted">App：小窩桌面（英文名 Snugscreen；Android，套件名 com.hearthforge.widget）｜開發者：Hearthforge Studio（個人開發者）｜生效日：2026-12-29｜最後更新：2026-12-30｜回饋伺服器位置：台灣｜聯絡信箱：<a href="mailto:wuc623@gmail.com">wuc623@gmail.com</a>｜<a href="terms.html">服務條款</a>｜<a href="#en">English</a></p>
 
 <h2>一句話</h2>
-<p>你做的小工具設計、挑的照片和設定全部只存在你的手機上，我們拿不到。App 不需要帳號、沒有廣告、沒有分析或追蹤工具。</p>
+<p>你做的小工具設計、挑的照片和設定全部只存在你的手機上，我們拿不到。App 不需要帳號，也沒有分析工具。App 不會跳出廣告：唯一的廣告是你自己選擇看、用來解鎖一張進階桌布的那一則（見「廣告（Google AdMob）」）。</p>
 <p>會離開手機的資料只有兩種：</p>
 <ul>
 <li><b>天氣小工具要查天氣的地點</b>：大約的經緯度（取到小數 2 位，約 1 公里）直接送到挪威氣象局 MET Norway 查天氣；你搜尋的城市名稱直接送到 OpenStreetMap 的地名搜尋服務 Nominatim；都不經過我們（見「天氣與位置」）。</li>
 <li><b>你自己按「送出」的回饋</b>：送到我們的回饋伺服器（見「你主動送出的回饋」）。</li>
 </ul>
-<p>另外兩件由 Google 處理、不經過我們的事：付款（Google Play），以及 Android 系統備份（見「Android 系統備份」）。</p>
+<p>另外四件由 Google 處理、不經過我們的事：付款（Google Play）、Android 系統備份（見「Android 系統備份」）、景深功能用的 Google ML Kit 傳給 Google 的技術資料（不含照片，見「景深功能用的 Google ML Kit」），以及你打開未解鎖進階桌布的預覽時載入的廣告（見「廣告（Google AdMob）」）。</p>
 
 <h2>App 在手機上處理哪些資料</h2>
 <table>
 <tr><th>資料</th><th>用途</th><th>存放與保留</th></tr>
 <tr><td>小工具設計（類型、顏色、字型、邊框、倒數日的名稱與日期等）、套用過的主題、設定</td><td>在 App 和主畫面顯示你的小工具</td><td>手機的 App 資料庫，直到你刪除設計、清除資料或解除安裝</td></tr>
 <tr><td>你挑的照片（照片小工具）</td><td>顯示在照片小工具上</td><td>用系統相片挑選器選，App 只拿得到你選的那幾張；每張縮小後複製一份到 App 的私有空間，<b>不上傳</b>。移除照片或刪除設計時副本一起刪掉</td></tr>
+<tr><td>你挑的照片（景深鎖定畫面、動態桌布）</td><td>做成景深鎖定畫面、在桌面輪播</td><td>同樣只拿得到你選的照片，複製到 App 的私有空間。景深用 Google ML Kit 在<b>你的手機上</b>切出人物或寵物（分割模型由 Google Play 服務下載到手機），照片<b>不上傳</b>，我們和 Google 都拿不到。ML Kit 會傳技術資料給 Google，見「景深功能用的 Google ML Kit」</td></tr>
 <tr><td>天氣小工具的地點（名稱＋大約經緯度）與最近一次的天氣資料</td><td>顯示天氣、沒網路時顯示上次的資料</td><td>手機的 App 資料庫</td></tr>
 <tr><td>是否已開通進階版</td><td>解鎖進階主題與桌布</td><td>手機的 App 資料庫；購買狀態向手機上的 Google Play 查詢</td></tr>
 </table>
@@ -56,6 +57,22 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <h2>Android 系統備份</h2>
 <p>如果你在手機開了 Android 系統備份，Android 會把 App 資料（系統有備份容量上限，可能包含你的設計和照片副本）加密備份到<b>你自己的</b> Google 帳戶，換手機時可以還原。這是 Android 與 Google 的功能，備份不會送到我們這邊，我們也看不到；不想備份可以在系統設定關閉。</p>
 
+<h2>景深功能用的 Google ML Kit</h2>
+<p>你做景深鎖定畫面時，App 用 Google Play 服務提供的 ML Kit 把照片裡的主體切出來。切圖在你的手機上做，照片和切出來的圖都不會傳給 Google 或我們。</p>
+<p>依 Google 公布的 ML Kit 資料揭露，這個元件會自動把下列技術資料傳給 Google，用於診斷與用量分析：裝置資訊（廠牌、型號、系統版本、可用的硬體加速器）、App 資訊（套件名、版本）、裝置識別碼與每次安裝各自的識別碼、效能指標（例如處理耗時）、功能設定（例如影像格式與解析度）、輸入與輸出的大小、功能版本、事件類型與錯誤碼。這些資料以 HTTPS 加密傳輸，Google 表示不會轉給第三方。資料直接送到 Google，我們收不到，App 內也沒有開關可以停用；不使用景深功能，App 就不會呼叫它切圖。詳見：</p>
+<p><a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a></p>
+
+<h2 id="ads">廣告（Google AdMob）</h2>
+<p>App 不會自己跳出廣告：沒有插頁、橫幅、開啟廣告，列表裡也沒有廣告格子。唯一的廣告是「看一則廣告，免費解鎖這張」：你在桌布頁打開一張還沒解鎖的進階桌布的全螢幕預覽時，App 才會啟動 Google AdMob 的廣告程式並先載入一則獎勵廣告（載好才會出現這顆按鈕）；你按了才播放，看完那張桌布就永久解鎖（每天最多 3 張）。其他畫面都不會載入廣告程式；進階版不會出現這顆按鈕，也不載入。</p>
+<ul>
+<li><b>Google 可能收集的資料</b>：裝置或其他識別碼（Android 廣告 ID、App set ID）、你和 App 及廣告的互動（例如開啟、點擊、看了廣告）、當機與效能等診斷資料，以及由 IP 位址推得的大概位置。</li>
+<li><b>用途</b>：顯示與評估廣告、分析、防止詐欺與濫用。</li>
+<li><b>給誰</b>：這些資料由手機直接送到 Google（加密傳輸），不經過我們；我們只會從 AdMob 看到不指名個人的統計（例如播了幾次）。Google 怎麼使用，見 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>與<a href="https://policies.google.com/technologies/partner-sites">Google 如何使用合作夥伴網站或應用程式的資料</a>。</li>
+<li><b>歐洲經濟區、英國、瑞士</b>：第一次要載入廣告前，App 會先跳 Google 的同意表單（UMP），問你是否同意個人化廣告與相關資料處理。之後可以在 App 的「設定 → 廣告隱私選項」改（這一列只在你所在地區需要時才會出現）。</li>
+<li><b>關掉個人化廣告</b>：到手機「設定 → Google → 廣告 → 刪除廣告 ID」（不同手機選單名稱可能略有不同）。刪除後 Google 不能再用廣告 ID 顯示個人化廣告，你仍然可以看廣告解鎖桌布。</li>
+<li>廣告內容設定為普遍級（PG），不以兒童為對象。</li>
+</ul>
+
 <h2>權限</h2>
 <table>
 <tr><th>權限</th><th>什麼時候用</th></tr>
@@ -64,6 +81,8 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <tr><td>網路</td><td>查天氣、送出你的回饋、透過 Google Play 處理付款</td></tr>
 <tr><td>震動</td><td>按鈕的觸感回饋</td></tr>
 <tr><td>開機後執行</td><td>午夜時更新日期、倒數日等小工具，手機重開機後重新排好這些更新</td></tr>
+<tr><td>廣告 ID</td><td>Google AdMob 廣告程式用（見「廣告（Google AdMob）」）；App 自己的程式不讀</td></tr>
+<tr><td>讀取行事曆（選用）</td><td>只有你在行事曆小工具按「允許讀取行事曆」時才會詢問。行程（標題、時間、全天與否、行事曆名稱與顏色）只在手機上讀，用來畫小工具，最近一次讀到的存在 App 自己的資料裡，不會傳出去。App 不會新增或修改行程。不給也能用其他小工具</td></tr>
 <tr><td>查看已安裝的 App</td><td>為了讓你選「點小工具要開哪個 App」，App 會在手機上讀取已安裝 App 的名稱與圖示列表，只在本機使用、不會傳出去</td></tr>
 </table>
 <p>App <b>不要求</b>相片或儲存空間權限：選照片用系統相片挑選器，「存到相簿」只寫入那一張桌布圖。也不要求精確位置、相機、麥克風、聯絡人或通知權限。</p>
@@ -72,11 +91,11 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <p>進階版（訂閱或買斷）由 Google Play 處理。我們不會收到也不保存你的付款方式、卡號或帳單地址；App 只向手機上的 Google Play 查詢「有沒有有效的購買」。付款資料依 Google 的隱私權政策處理。</p>
 
 <h2>第三方與分享</h2>
-<p>我們不出售你的資料。App 沒有廣告 SDK，也沒有分析或當機回報 SDK。會接觸到資料的第三方只有：</p>
+<p>我們不出售你的資料。App 除了 Google AdMob 廣告 SDK，沒有其他廣告、分析或當機回報 SDK。會接觸到資料的第三方只有：</p>
 <ul>
 <li><b>MET Norway（挪威氣象局）</b>：天氣查詢（大約經緯度），見「天氣與位置」。</li>
 <li><b>OpenStreetMap Nominatim</b>：城市搜尋（你輸入的城市名稱），見「天氣與位置」。</li>
-<li><b>Google</b>：Google Play 付款、Android 系統備份、系統地理編碼，都是你手機上的 Google 服務，依 Google 的隱私權政策處理。</li>
+<li><b>Google</b>：Google Play 付款、Android 系統備份、系統地理編碼，都是你手機上的 Google 服務，依 Google 的隱私權政策處理；Google ML Kit 的技術資料，見「景深功能用的 Google ML Kit」；以及 Google AdMob 廣告，見「廣告（Google AdMob）」。</li>
 </ul>
 
 <h2>測試版</h2>
@@ -88,7 +107,8 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <h2>刪除資料</h2>
 <ul>
 <li><b>手機上的資料</b>：在 App 裡刪除設計或照片；或到系統「設定 → 應用程式 → 小窩桌面 → 儲存空間 → 清除資料」；解除安裝也會全部刪除。</li>
-<li><b>定位權限</b>：到系統「設定 → 應用程式 → 小窩桌面 → 權限」隨時收回。</li>
+<li><b>定位、行事曆權限</b>：到系統「設定 → 應用程式 → 小窩桌面 → 權限」隨時收回。收回行事曆權限後，App 下次更新小工具時就刪掉存著的行程。</li>
+<li><b>廣告資料</b>：到手機「設定 → Google → 廣告」重設或刪除廣告 ID；歐洲經濟區、英國、瑞士可在 App「設定 → 廣告隱私選項」撤回同意。Google 保存的廣告資料依 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>管理，我們拿不到也刪不到。</li>
 <li><b>系統備份</b>：在你的 Google 帳戶（Google One／Google 雲端硬碟的備份）管理或刪除。</li>
 <li><b>你送出的回饋</b>：寫信到 <a href="mailto:wuc623@gmail.com">wuc623@gmail.com</a>，附上大約送出時間或內容，我們找到後刪除並回覆你。</li>
 </ul>
@@ -106,19 +126,20 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <p class="muted">App: Snugscreen (小窩桌面 in Chinese; Android, package com.hearthforge.widget) | Developer: Hearthforge Studio (individual developer) | Effective: 2026-12-29 | Last updated: 2026-12-30 | Feedback server location: Taiwan | Contact: <a href="mailto:wuc623@gmail.com">wuc623@gmail.com</a> | <a href="terms.html#en">Terms of Service</a></p>
 
 <h2>In short</h2>
-<p>The widget designs you make, the photos you pick and your settings are stored only on your phone. We cannot access them. The app needs no account and contains no ads, no analytics and no tracking tools.</p>
+<p>The widget designs you make, the photos you pick and your settings are stored only on your phone. We cannot access them. The app needs no account and has no analytics tools. It never pops up ads: the only ad is one you choose to watch to unlock a premium wallpaper (see "Ads (Google AdMob)").</p>
 <p>Only two kinds of data ever leave your phone:</p>
 <ul>
 <li><b>The place a weather widget looks up</b>: approximate coordinates (rounded to 2 decimal places, about 1 km) sent directly to the Norwegian Meteorological Institute (MET Norway) for the weather, and the city name you search for, sent directly to OpenStreetMap's Nominatim place search; neither passes through us (see "Weather and location").</li>
 <li><b>Feedback you choose to send</b>: sent to our feedback server (see "Feedback you send").</li>
 </ul>
-<p>Two more things are handled by Google and never pass through us: payments (Google Play) and Android system backup (see "Android system backup").</p>
+<p>Four more things are handled by Google and never pass through us: payments (Google Play), Android system backup (see "Android system backup"), the technical data that Google ML Kit sends to Google when you use the depth feature (no photos; see "Google ML Kit for the depth feature"), and the ad that loads when you open the preview of a premium wallpaper you have not unlocked (see "Ads (Google AdMob)").</p>
 
 <h2>Data processed on your device</h2>
 <table>
 <tr><th>Data</th><th>Purpose</th><th>Storage and retention</th></tr>
 <tr><td>Widget designs (type, colors, font, frame, countdown name and date, etc.), themes you applied, settings</td><td>Showing your widgets in the app and on the home screen</td><td>The app's database on your phone, until you delete the design, clear the app's data or uninstall</td></tr>
 <tr><td>Photos you pick (photo widget)</td><td>Showing them in the photo widget</td><td>Picked with the system photo picker, so the app only sees the photos you select. A downsized copy of each is kept in the app's private storage and is <b>never uploaded</b>. The copy is deleted when you remove the photo or delete the design</td></tr>
+<tr><td>Photos you pick (depth lock screen, live wallpaper)</td><td>Making a depth lock screen; rotating them on your home screen</td><td>Again, the app only sees the photos you select, and copies them to its private storage. For depth, Google ML Kit cuts out the person or pet <b>on your phone</b> (the model is downloaded to your phone by Google Play services). The photos are <b>never uploaded</b>; neither we nor Google receive them. ML Kit does send technical data to Google, see "Google ML Kit for the depth feature"</td></tr>
 <tr><td>A weather widget's place (name and approximate coordinates) and the latest weather data</td><td>Showing the weather, and the last known data when offline</td><td>The app's database on your phone</td></tr>
 <tr><td>Whether Premium is unlocked</td><td>Unlocking premium themes and wallpapers</td><td>The app's database on your phone; purchase status is read from Google Play on your device</td></tr>
 </table>
@@ -145,6 +166,22 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <h2>Android system backup</h2>
 <p>If Android system backup is turned on, Android backs up the app's data (within the system's size limit; this may include your designs and photo copies), encrypted, to <b>your own</b> Google account so it can be restored on a new phone. This is an Android and Google feature. The backup is not sent to us and we cannot see it. You can turn it off in system settings.</p>
 
+<h2>Google ML Kit for the depth feature</h2>
+<p>When you make a depth lock screen, the app uses ML Kit, provided through Google Play services, to cut the subject out of your photo. This happens on your phone. Neither the photo nor the cut-out is sent to Google or to us.</p>
+<p>According to Google's ML Kit data disclosure, this component automatically sends the following technical data to Google for diagnostics and usage analytics: device information (manufacturer, model, OS version, available hardware accelerators), app information (package name, version), a device identifier and per-installation identifiers, performance metrics (such as latency), API configuration (such as image format and resolution), input and output size, feature version, event types and error codes. The data is encrypted in transit with HTTPS, and Google states that ML Kit does not transfer it to third parties. It goes straight to Google; we never receive it, and there is no switch in the app to turn it off. If you do not use the depth feature, the app never asks ML Kit to process a photo. Details:</p>
+<p><a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a></p>
+
+<h2 id="ads-en">Ads (Google AdMob)</h2>
+<p>The app never pops up ads on its own: there are no interstitial, banner or app-open ads, and no ad slots in lists. The only ad is "Watch an ad to unlock this one free": when you open the full-screen preview of a premium wallpaper you have not unlocked yet, the app starts Google AdMob's ad software and loads one rewarded ad in advance (the button only appears once it has loaded). It plays only if you tap the button, and once you have watched it that wallpaper is unlocked for good (up to 3 a day). No other screen loads the ad software, and Premium never shows the button or loads it.</p>
+<ul>
+<li><b>What Google may collect</b>: device or other identifiers (the Android advertising ID and app set ID), your interactions with the app and the ad (such as app launches, taps and ad views), diagnostics such as crash and performance data, and an approximate location derived from your IP address.</li>
+<li><b>Why</b>: showing and measuring ads, analytics, and preventing fraud and abuse.</li>
+<li><b>Who gets it</b>: this data goes directly from your phone to Google over an encrypted connection and does not pass through us; we only see aggregate AdMob statistics that do not name anyone (such as how many ads were shown). See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</li>
+<li><b>European Economic Area, UK and Switzerland</b>: before an ad is loaded for the first time, the app shows Google's consent form (UMP) asking whether you agree to personalized ads and the related data processing. You can change your choice later under "Settings → Ad privacy options" in the app (this row only appears where it is required).</li>
+<li><b>Turning off personalized ads</b>: on your phone go to Settings → Google → Ads → Delete advertising ID (menu names may vary slightly by phone). After that Google can no longer use the advertising ID to personalize ads, and you can still watch an ad to unlock a wallpaper.</li>
+<li>Ad content is limited to the PG rating, and the app is not directed at children.</li>
+</ul>
+
 <h2>Permissions</h2>
 <table>
 <tr><th>Permission</th><th>When it is used</th></tr>
@@ -153,6 +190,8 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <tr><td>Internet</td><td>Looking up the weather, sending your feedback, and payments through Google Play</td></tr>
 <tr><td>Vibration</td><td>Haptic feedback on buttons</td></tr>
 <tr><td>Run at startup</td><td>Updating date and countdown widgets at midnight, and rescheduling those updates after your phone restarts</td></tr>
+<tr><td>Advertising ID</td><td>Used by Google AdMob's ad software (see "Ads (Google AdMob)"); the app's own code does not read it</td></tr>
+<tr><td>Read calendar (optional)</td><td>Asked only when you tap "Allow calendar access" in a calendar widget. Events (title, time, whether all-day, calendar name and color) are read only on your phone to draw the widget; the latest copy is kept in the app's own storage and never sent anywhere. The app never adds or changes events. Other widgets work without it</td></tr>
 <tr><td>See installed apps</td><td>So you can choose which app a widget opens when tapped, the app reads the list of installed apps' names and icons on your phone. The list is used only on your device and never sent anywhere</td></tr>
 </table>
 <p>The app does <b>not</b> request photo or storage permissions: photos are chosen with the system photo picker, and "Save to gallery" only writes that one wallpaper image. It does not request precise location, camera, microphone, contacts or notification permissions either.</p>
@@ -161,11 +200,11 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <p>Premium (subscription or one-time purchase) is handled by Google Play. We never receive or store your payment method, card number or billing address. The app only asks Google Play on your device whether there is a valid purchase. Payment data is handled under Google's privacy policy.</p>
 
 <h2>Third parties and sharing</h2>
-<p>We do not sell your data. The app contains no advertising SDK and no analytics or crash-reporting SDK. The only third parties that touch any data are:</p>
+<p>We do not sell your data. Apart from the Google AdMob advertising SDK, the app contains no advertising, analytics or crash-reporting SDK. The only third parties that touch any data are:</p>
 <ul>
 <li><b>MET Norway (Norwegian Meteorological Institute)</b>: weather lookups (approximate coordinates), see "Weather and location".</li>
 <li><b>OpenStreetMap Nominatim</b>: city search (the city name you type), see "Weather and location".</li>
-<li><b>Google</b>: Google Play payments, Android system backup and system geocoding. These are Google services on your phone, handled under Google's privacy policy.</li>
+<li><b>Google</b>: Google Play payments, Android system backup and system geocoding. These are Google services on your phone, handled under Google's privacy policy. Also the technical data sent by Google ML Kit, see "Google ML Kit for the depth feature", and Google AdMob ads, see "Ads (Google AdMob)".</li>
 </ul>
 
 <h2>Test builds</h2>
@@ -177,7 +216,8 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <h2>Deleting your data</h2>
 <ul>
 <li><b>Data on your phone</b>: delete designs or photos in the app; or go to system Settings → Apps → Snugscreen → Storage → Clear storage; uninstalling also removes everything.</li>
-<li><b>Location permission</b>: revoke it any time in system Settings → Apps → Snugscreen → Permissions.</li>
+<li><b>Location and calendar permissions</b>: revoke them any time in system Settings → Apps → Snugscreen → Permissions. After you revoke calendar access, the app deletes its saved copy of your events the next time it updates the widget.</li>
+<li><b>Ad data</b>: reset or delete your advertising ID in your phone's Settings → Google → Ads; in the European Economic Area, UK and Switzerland you can withdraw consent under "Settings → Ad privacy options" in the app. Ad data kept by Google is managed under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; we cannot access or delete it.</li>
 <li><b>System backup</b>: manage or delete it in your Google account (Google One / Google Drive backups).</li>
 <li><b>Feedback you sent</b>: email <a href="mailto:wuc623@gmail.com">wuc623@gmail.com</a> with the approximate time or content. We will find it, delete it and reply to you.</li>
 </ul>
