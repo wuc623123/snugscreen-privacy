@@ -20,7 +20,7 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <p>你做的小工具設計、挑的照片和設定全部只存在你的手機上，我們拿不到。App 不需要帳號、沒有廣告、沒有分析或追蹤工具。</p>
 <p>會離開手機的資料只有兩種：</p>
 <ul>
-<li><b>天氣小工具要查天氣的地點</b>：大約的經緯度（取到小數 2 位，約 1 公里）或你搜尋的城市名稱，直接送到天氣資料服務 Open-Meteo，不經過我們（見「天氣與位置」）。</li>
+<li><b>天氣小工具要查天氣的地點</b>：大約的經緯度（取到小數 2 位，約 1 公里）直接送到挪威氣象局 MET Norway 查天氣；你搜尋的城市名稱直接送到 OpenStreetMap 的地名搜尋服務 Nominatim；都不經過我們（見「天氣與位置」）。</li>
 <li><b>你自己按「送出」的回饋</b>：送到我們的回饋伺服器（見「你主動送出的回饋」）。</li>
 </ul>
 <p>另外兩件由 Google 處理、不經過我們的事：付款（Google Play），以及 Android 系統備份（見「Android 系統備份」）。</p>
@@ -35,13 +35,13 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 </table>
 
 <h2>天氣與位置</h2>
-<p>天氣資料來自 <a href="https://open-meteo.com/">Open-Meteo</a>。App 畫面上出現天氣預覽時（包含小工具庫和主題裡的範例）就會連線；還沒設地點的預覽查的是預設的臺北，跟你在哪裡無關。</p>
+<p>天氣資料來自挪威氣象局 <a href="https://api.met.no/">MET Norway</a>（CC BY 4.0）；地名搜尋用 <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a>（© OpenStreetMap 貢獻者）。App 畫面上出現天氣預覽時（包含小工具庫和主題裡的範例）就會連線；還沒設地點的預覽查的是預設的臺北，跟你在哪裡無關。</p>
 <ul>
-<li><b>送出什麼</b>：要查天氣的地點經緯度（一律取到小數 2 位，約 1 公里的範圍）；用「搜尋城市」時是你輸入的文字和介面語言。請求不帶帳號、裝置識別碼或廣告 ID；跟所有網路連線一樣，Open-Meteo 會看到你的 IP 位址。</li>
+<li><b>送出什麼</b>：要查天氣的地點經緯度（一律取到小數 2 位，約 1 公里的範圍）；只送給 MET Norway。用「搜尋城市」時，你按下搜尋才會把輸入的文字和介面語言送給 Nominatim（不會邊打字邊送）。兩邊的請求都帶一樣的 App 名稱、版本號與這份政策的網址（兩家服務規定要能辨識是哪個 App），不帶帳號、裝置識別碼或廣告 ID；跟所有網路連線一樣，它們會看到你的 IP 位址。</li>
 <li><b>地點從哪來</b>：預設是臺北。你可以從清單選縣市、搜尋城市，或按「用目前位置」。只有按「用目前位置」時 App 才會跟系統要「大概位置」權限，取一次位置、四捨五入後存成這個小工具的地點；拒絕也沒關係，改用手選就好。App 不要求精確位置，也不要求背景定位。</li>
 <li><b>多久送一次</b>：打開 App 看到天氣預覽時，以及小工具放在主畫面時大約每 30 分鐘更新一次。背景更新用的是先前存好的地點，不會再定位。</li>
 <li><b>地名</b>：按「用目前位置」後，App 用手機系統內建的地理編碼服務把四捨五入後的座標換成地名（多數手機由 Google 提供）。</li>
-<li>這些資料直接從你的手機送到 Open-Meteo，不經過我們的伺服器，我們不會收到、也不會保存。Open-Meteo 怎麼處理請求，依它的<a href="https://open-meteo.com/en/terms">條款與隱私說明</a>。</li>
+<li>這些資料直接從你的手機送到 MET Norway 和 Nominatim，不經過我們的伺服器，我們不會收到、也不會保存。它們怎麼處理請求，依 <a href="https://api.met.no/doc/TermsOfService">MET Norway 的條款</a>、<a href="https://www.met.no/en/About-us/privacy">隱私說明</a>，以及 <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap 基金會的隱私政策</a>。</li>
 </ul>
 
 <h2>你主動送出的回饋</h2>
@@ -72,7 +72,8 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <h2>第三方與分享</h2>
 <p>我們不出售你的資料。App 沒有廣告 SDK，也沒有分析或當機回報 SDK。會接觸到資料的第三方只有：</p>
 <ul>
-<li><b>Open-Meteo</b>：天氣查詢（大約經緯度或城市搜尋文字），見「天氣與位置」。</li>
+<li><b>MET Norway（挪威氣象局）</b>：天氣查詢（大約經緯度），見「天氣與位置」。</li>
+<li><b>OpenStreetMap Nominatim</b>：城市搜尋（你輸入的城市名稱），見「天氣與位置」。</li>
 <li><b>Google</b>：Google Play 付款、Android 系統備份、系統地理編碼，都是你手機上的 Google 服務，依 Google 的隱私權政策處理。</li>
 </ul>
 
@@ -106,7 +107,7 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <p>The widget designs you make, the photos you pick and your settings are stored only on your phone. We cannot access them. The app needs no account and contains no ads, no analytics and no tracking tools.</p>
 <p>Only two kinds of data ever leave your phone:</p>
 <ul>
-<li><b>The place a weather widget looks up</b>: approximate coordinates (rounded to 2 decimal places, about 1 km) or the city name you search for, sent directly to the weather data service Open-Meteo, not to us (see "Weather and location").</li>
+<li><b>The place a weather widget looks up</b>: approximate coordinates (rounded to 2 decimal places, about 1 km) sent directly to the Norwegian Meteorological Institute (MET Norway) for the weather, and the city name you search for, sent directly to OpenStreetMap's Nominatim place search; neither passes through us (see "Weather and location").</li>
 <li><b>Feedback you choose to send</b>: sent to our feedback server (see "Feedback you send").</li>
 </ul>
 <p>Two more things are handled by Google and never pass through us: payments (Google Play) and Android system backup (see "Android system backup").</p>
@@ -121,13 +122,13 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 </table>
 
 <h2>Weather and location</h2>
-<p>Weather data comes from <a href="https://open-meteo.com/">Open-Meteo</a>. The app connects to it whenever a weather preview is on screen, including the samples in the widget library and in themes. A preview with no place set looks up the default, Taipei, which has nothing to do with where you are.</p>
+<p>Weather data comes from the Norwegian Meteorological Institute, <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0); place search uses <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a> (© OpenStreetMap contributors). The app connects to it whenever a weather preview is on screen, including the samples in the widget library and in themes. A preview with no place set looks up the default, Taipei, which has nothing to do with where you are.</p>
 <ul>
-<li><b>What is sent</b>: the coordinates of the place to look up, always rounded to 2 decimal places (an area of about 1 km); when you use city search, the text you type and the interface language. Requests carry no account, device identifier or advertising ID. As with any internet connection, Open-Meteo sees your IP address.</li>
+<li><b>What is sent</b>: the coordinates of the place to look up, always rounded to 2 decimal places (an area of about 1 km); these go only to MET Norway. When you use city search, the text you type and the interface language are sent to Nominatim only when you tap search (never while you type). Both kinds of request carry the same app name, version number and the address of this policy (both services require apps to identify themselves), and no account, device identifier or advertising ID. As with any internet connection, they see your IP address.</li>
 <li><b>Where the place comes from</b>: the default is Taipei. You can pick a city from the list, search for one, or tap "Use my location". Only when you tap "Use my location" does the app ask Android for the approximate location permission, read your location once, round it and save it as that widget's place. You can decline and pick a city by hand instead. The app never asks for precise location or background location.</li>
 <li><b>How often</b>: when you open the app and a weather preview is shown, and about every 30 minutes while a weather widget is on your home screen. Background updates use the saved place and do not read your location again.</li>
 <li><b>Place name</b>: after you tap "Use my location", the app uses your phone's built-in geocoding service (provided by Google on most phones) to turn the rounded coordinates into a place name.</li>
-<li>This data goes straight from your phone to Open-Meteo. It does not pass through our servers, and we neither receive nor store it. Open-Meteo handles requests under its own <a href="https://open-meteo.com/en/terms">terms and privacy notice</a>.</li>
+<li>This data goes straight from your phone to MET Norway and Nominatim. It does not pass through our servers, and we neither receive nor store it. They handle requests under <a href="https://api.met.no/doc/TermsOfService">MET Norway's terms</a> and <a href="https://www.met.no/en/About-us/privacy">privacy notice</a>, and the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>.</li>
 </ul>
 
 <h2>Feedback you send</h2>
@@ -158,7 +159,8 @@ hr{margin:3em 0;border:0;border-top:1px solid #E6DACB}.muted{color:#6E5E55}
 <h2>Third parties and sharing</h2>
 <p>We do not sell your data. The app contains no advertising SDK and no analytics or crash-reporting SDK. The only third parties that touch any data are:</p>
 <ul>
-<li><b>Open-Meteo</b>: weather lookups (approximate coordinates or city search text), see "Weather and location".</li>
+<li><b>MET Norway (Norwegian Meteorological Institute)</b>: weather lookups (approximate coordinates), see "Weather and location".</li>
+<li><b>OpenStreetMap Nominatim</b>: city search (the city name you type), see "Weather and location".</li>
 <li><b>Google</b>: Google Play payments, Android system backup and system geocoding. These are Google services on your phone, handled under Google's privacy policy.</li>
 </ul>
 
